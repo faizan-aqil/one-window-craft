@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="etSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d9f2e4"/>
+      <stop offset="100%" stop-color="#a5dcc0"/>
+    </linearGradient>
+    <linearGradient id="etFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4fff9"/>
+      <stop offset="100%" stop-color="#d8f3e6"/>
+    </linearGradient>
+    <filter id="etShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0b3d2a" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#etShadow)">
+    <path d="M32 40 L40 32 L170 32 Q182 32 182 44 L182 168 Q182 180 170 180 L44 180 Q32 180 32 168 Z" fill="url(#etSide)"/>
+    <rect x="24" y="24" width="148" height="148" rx="22" fill="url(#etFace)"/>
+  </g>
+  <text x="98" y="128" text-anchor="middle" font-family="Georgia, serif" font-size="96" font-weight="bold" fill="#f1641e">E</text>
+</svg>

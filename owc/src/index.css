@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply font-sans text-ink bg-white antialiased; margin: 0; }
+  :focus-visible { outline: 3px solid #ff7900; outline-offset: 3px; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-3 rounded-[13px] px-6 text-[13px] font-extrabold transition duration-200 hover:-translate-y-0.5;
+  }
+  .btn:hover { box-shadow: 0 9px 22px #09265c20; }
+  .btn-primary { @apply bg-brand text-white shadow-brand; }
+  .btn-outline { @apply border-[1.5px] border-navy bg-white text-navy; }
+  .btn-white { @apply bg-white text-navy; }
+
+  .eyebrow { @apply mb-3 text-[10px] font-extrabold uppercase tracking-[2px] text-brand; }
+  .section-title { @apply m-0 text-[29px] font-extrabold tracking-tight text-navy; }
+  .heading-line { @apply mx-auto mt-[10px] block h-1 w-[62px] rounded-md bg-brand; }
+  .section-wrap { @apply mx-auto max-w-site px-[6%] py-[54px] max-md:py-[42px]; }
+
+  .card { @apply rounded-[15px] border border-[#edf1f8] bg-white shadow-card transition duration-200; }
+  .card-hover:hover { @apply -translate-y-1 shadow-cardHover; }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm font-semibold text-ink placeholder:text-[#8a97ad] focus:border-brand focus:outline-none;
+  }
+}
+
+/* ---------- Hero art (ported from client's style.css) ---------- */
+.hero-bg {
+  background:
+    radial-gradient(ellipse at 80% 55%, #e8f0ff 0, transparent 43%),
+    linear-gradient(110deg, #fff 45%, #f5f8ff 100%);
+}
+.hero-art { height: 390px; position: relative; display: flex; align-items: center; justify-content: center; isolation: isolate; }
+.art-glow { position: absolute; width: 90%; height: 85%; border-radius: 50%; background: #e7efff; filter: blur(35px); z-index: -2; }
+.dashboard-window { width: 75%; height: 270px; background: #fff; border: 8px solid #dce7fb; border-radius: 18px; box-shadow: 0 28px 55px #153a7830; transform: perspective(900px) rotateY(-9deg) rotateX(3deg); position: relative; z-index: 1; overflow: hidden; }
+.window-top { height: 33px; background: #f7f9fd; border-bottom: 1px solid #e8edf6; display: flex; align-items: center; gap: 5px; padding: 0 12px; color: #7d8ba5; font-size: 9px; }
+.window-top i { width: 6px; height: 6px; background: #b9c7dd; border-radius: 50%; }
+.window-top span { margin-left: 10px; }
+.dashboard-content { padding: 16px 20px; }
+.dashboard-heading { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+.dashboard-heading small, .chart-stats small { display: block; color: #8290a8; font-size: 9px; }
+.chart-stats { display: flex; gap: 45px; margin-top: 13px; }
+.chart-stats b { font-size: 16px; }
+.chart { height: 105px; margin-top: 4px; position: relative; }
+.chart-grid { position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, transparent 0, transparent 24px, #edf1f7 25px); }
+.chart svg { width: 100%; height: 100%; position: relative; }
+.bar-row { height: 30px; display: flex; align-items: end; gap: 10px; }
+.bar-row i { display: block; flex: 1; background: linear-gradient(#ff9b38, #ff7900); border-radius: 4px 4px 0 0; }
+.floating-card { position: absolute; z-index: 3; width: 112px; height: 83px; border-radius: 14px; background: #fff; box-shadow: 0 12px 30px #173b7920; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; }
+.floating-card b { font-size: 10px; }
+.floating-card small { font-size: 8px; color: #7b89a3; }
+.floating-card .mini-icon { font-size: 22px; color: #ff7900; }
+.analytics-card { left: 2%; top: 12%; }
+.automation-card { left: 0; top: 43%; }
+.innovation-card { left: 5%; bottom: 8%; }
+.cloud { position: absolute; right: 6%; top: 2%; width: 100px; height: 52px; border-radius: 40px; background: #fff; box-shadow: 0 8px 25px #1a3e7920; display: grid; place-items: center; color: #ff7900; font-size: 26px; z-index: 2; }
+.orange-swoosh { position: absolute; right: -13%; bottom: 10%; width: 37%; height: 145px; background: #ff7900; border-radius: 100% 0 0 0; transform: rotate(-20deg); z-index: -1; }
+.plant { position: absolute; right: 0; bottom: 0; width: 75px; height: 120px; z-index: 2; }
+.pot { position: absolute; bottom: 0; left: 15px; width: 48px; height: 52px; background: linear-gradient(90deg, #e2e8f1, #fff, #dbe4f1); clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%); border-radius: 0 0 8px 8px; }
+.leaf { position: absolute; bottom: 48px; left: 34px; width: 20px; height: 62px; background: #2e936a; border-radius: 100% 0 100% 0; transform-origin: bottom; }
+.leaf-one { transform: rotate(-35deg); }
+.leaf-two { transform: rotate(25deg); height: 73px; background: #47a77b; }
+.leaf-three { transform: rotate(65deg); height: 55px; background: #267e5b; }
+
+@media (max-width: 1050px) { .hero-art { transform: scale(.92); } }
+@media (max-width: 760px) {
+  .hero-art { height: 330px; transform: none; margin: 0 -5%; }
+  .dashboard-window { width: 75%; height: 235px; }
+  .dashboard-content { padding: 12px; }
+  .chart { height: 78px; }
+  .floating-card { width: 88px; height: 70px; }
+  .analytics-card { left: 1%; top: 8%; }
+  .automation-card { left: 0; top: 42%; }
+  .innovation-card { left: 3%; bottom: 5%; }
+  .cloud { right: 3%; top: 0; transform: scale(.8); }
+  .plant { transform: scale(.8); transform-origin: bottom right; }
+}
+@media (max-width: 420px) {
+  .hero-art { height: 290px; }
+  .dashboard-window { width: 78%; height: 215px; }
+  .floating-card { width: 76px; height: 64px; }
+  .floating-card b { font-size: 9px; }
+  .floating-card small { font-size: 7px; }
+}
+
+/* ---------- Case study visuals ---------- */
+.case-visual-one { background: radial-gradient(circle at 75% 30%, #fff, #d7e4fa 65%); }
+.case-visual-two { background: linear-gradient(135deg, #f0f4fa, #cbd7e9); }
+.case-visual-three { background: linear-gradient(135deg, #eaf1ff, #cbdcff); }
+.case-screen { width: 75%; height: 95px; background: #fff; border: 5px solid #9fb5d8; border-radius: 8px; box-shadow: 0 12px 20px #173b7925; display: flex; align-items: end; gap: 8px; padding: 14px; }
+.case-screen span { flex: 1; background: linear-gradient(#ffb45f, #ff7900); border-radius: 3px 3px 0 0; }
+
+/* ---------- Odometer tuning ---------- */
+.odometer.odometer-auto-theme, .odometer.odometer-theme-minimal { font-family: inherit; line-height: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* ---------- Extra visuals ---------- */
+.brand-badge { position: absolute; z-index: 3; width: 46px; height: 46px; border-radius: 50%; background: #fff; display: grid; place-items: center; color: #09265c; font-size: 22px; box-shadow: 0 10px 24px #173b7922; }
+.badge-amazon { right: 1%; top: 32%; }
+.badge-walmart { left: 44%; top: -3%; }
+.badge-ebay { right: 20%; bottom: 3%; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+.card-visual { position: relative; overflow: hidden; }
+.card-visual::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#ffffff30 1.5px, transparent 1.5px); background-size: 18px 18px; }
+.card-visual::after { content: ""; position: absolute; right: -40px; bottom: -60px; width: 190px; height: 190px; border-radius: 50%; background: #ffffff18; }
+.tone-navy { background: linear-gradient(135deg, #09265c, #1b4a9c); }
+.tone-orange { background: linear-gradient(135deg, #ff7900, #ffa24d); }
+.tone-blue { background: linear-gradient(135deg, #2f6bdc, #6aa0ff); }
+.tone-teal { background: linear-gradient(135deg, #0f766e, #34b4a6); }
+.tone-slate { background: linear-gradient(135deg, #1f3358, #4a638f); }
+
+.phone { width: 230px; height: 440px; border-radius: 34px; border: 9px solid #0b1f4a; background: #fff; box-shadow: 0 30px 60px #153a7835; position: relative; overflow: hidden; }
+.phone::before { content: ""; position: absolute; top: 0; left: 50%; width: 80px; height: 18px; transform: translateX(-50%); background: #0b1f4a; border-radius: 0 0 12px 12px; z-index: 2; }
+
+/* ---------- Scroll reveal (toggled by Layout.jsx) ---------- */
+.rv { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.22, 1, .36, 1); transition-delay: var(--d, 0s); }
+.rv.in { opacity: 1; transform: none; }
+.rv[data-stagger] { opacity: 1; transform: none; }
+.rv[data-stagger] > * { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.22, 1, .36, 1); transition-delay: calc(var(--i, 0) * .1s); }
+.rv[data-stagger].in > * { opacity: 1; transform: none; }
+
+/* ---------- Card visuals: brand tiles + animation ---------- */
+.card-vis { --rx: 0deg; --ry: 0deg; --tx: 0px; --ty: 0px; isolation: isolate; }
+.brand-img { width: 118px; height: 118px; object-fit: contain; filter: drop-shadow(0 14px 12px #0f23553a); user-select: none; }
+
+/* CSS-built tiles (Walmart / Etsy / TikTok) styled like the Amazon + eBay renders */
+.brand-tile {
+  position: relative; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 24px;
+  transform: perspective(520px) rotateY(18deg) rotateX(-6deg) rotateZ(-2deg);
+  box-shadow:
+    inset 2px 3px 4px #ffffff55, inset -2px -3px 5px #00000030,
+    -1px 1px 0 var(--edge), -2px 2px 0 var(--edge), -3px 3px 0 var(--edge), -4px 4px 0 var(--edge),
+    -5px 5px 0 var(--edge), -6px 6px 0 var(--edge), -7px 7px 0 var(--edge), -8px 8px 0 var(--edge),
+    -14px 16px 18px #0f23553d;
+}
+.brand-tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, #ffffff40 0, transparent 42%); pointer-events: none; }
+.tile-walmart { --edge: #003a78; background: linear-gradient(145deg, #1a8cf0, #0053a6); }
+.tile-etsy { --edge: #b8430b; background: linear-gradient(145deg, #ff8a3d, #e2530f); }
+.tile-tiktok { --edge: #000; background: linear-gradient(145deg, #2a2a2e, #050505); }
+
+/* motion layers */
+.tile-float { opacity: 0; }
+.tile-tilt { transform: translate3d(var(--tx), var(--ty), 0) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .25s ease-out; transform-style: preserve-3d; will-change: transform; }
+.card-vis.is-in .tile-float {
+  opacity: 1;
+  animation: tilePop .85s cubic-bezier(.34, 1.56, .64, 1) var(--delay) both, tileFloat 5s ease-in-out calc(var(--delay) + .85s) infinite;
+}
+.card-vis.is-in .card-vis-shadow { animation: shadowPulse 5s ease-in-out calc(var(--delay) + .85s) infinite; }
+.card-vis.is-in .card-vis-label { animation: slideIn .6s ease-out calc(var(--delay) + .25s) both; }
+.card-vis.is-in .card-vis-rating { animation: slideInR .6s ease-out calc(var(--delay) + .35s) both; }
+.card-vis.is-in .card-vis-orders { animation: slideUp .6s ease-out calc(var(--delay) + .5s) both; }
+.card-vis-dots { animation: dotsDrift 10s linear infinite; }
+.card-vis-glow { position: absolute; z-index: 0; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, #ffffffcc, transparent 68%); animation: glowPulse 4s ease-in-out infinite; }
+.card-vis-shine { position: absolute; z-index: 2; top: 0; bottom: 0; left: -60%; width: 45%; background: linear-gradient(100deg, transparent, #ffffff80, transparent); transform: skewX(-20deg); pointer-events: none; }
+.card-vis:hover .card-vis-shine { animation: shineSweep .9s ease-out; }
+.card-vis:hover .tile-tilt { transition-duration: .12s; }
+.card-vis:hover .brand-img, .card-vis:hover .brand-tile { transform-origin: center; animation: tileHover .5s ease-out forwards; }
+.card-vis:hover .star { animation: starSpin .7s ease-in-out; }
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 #22c55e88; animation: livePing 1.8s ease-out infinite; }
+
+@keyframes tilePop { from { opacity: 0; transform: translateY(26px) scale(.55) rotate(-14deg); } to { opacity: 1; transform: none; } }
+@keyframes tileFloat { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(1.5deg); } }
+@keyframes shadowPulse { 0%, 100% { transform: skewX(-25deg) scaleX(1); opacity: 1; } 50% { transform: skewX(-25deg) scaleX(.88); opacity: .7; } }
+@keyframes dotsDrift { to { background-position: 18px 18px; } }
+@keyframes glowPulse { 0%, 100% { transform: scale(.9); opacity: .7; } 50% { transform: scale(1.15); opacity: 1; } }
+@keyframes shineSweep { from { left: -60%; } to { left: 130%; } }
+@keyframes tileHover { to { transform: scale(1.1); } }
+@keyframes starSpin { 0% { transform: rotate(0) scale(1); } 50% { transform: rotate(180deg) scale(1.4); } 100% { transform: rotate(360deg) scale(1); } }
+@keyframes livePing { 0% { box-shadow: 0 0 0 0 #22c55e88; } 70%, 100% { box-shadow: 0 0 0 7px #22c55e00; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes slideInR { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-float { opacity: 1; animation: none !important; }
+  .card-vis *, .card-vis-dots, .card-vis-glow { animation: none !important; }
+  .tile-tilt { transition: none; }
+}
+
+/* ---------- Card hover animation (tilt + glow + icon pop) ---------- */
+[data-tilt] { position: relative; --trx: 0deg; --try: 0deg; --mx: 50%; --my: 50%; }
+[data-tilt]::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1; opacity: 0; transition: opacity .25s ease; background: radial-gradient(280px circle at var(--mx) var(--my), #ff79001f, transparent 62%); }
+[data-tilt]:hover::before { opacity: 1; }
+.icon-pop { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+.card-hover:hover .icon-pop { transform: scale(1.15) rotate(-6deg); }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-tilt].card-hover { will-change: transform; transition: transform .18s ease-out, box-shadow .2s ease; }
+  [data-tilt].card-hover:hover { transform: perspective(900px) rotateX(var(--trx)) rotateY(var(--try)) translateY(-6px); }
+}
+
+/* pricing: the recommended plan floats and pulses gently */
+@keyframes hotFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@keyframes hotPulse { 0%, 100% { box-shadow: 0 24px 50px #09265c40, 0 0 0 0 #ff790066; } 50% { box-shadow: 0 28px 56px #09265c55, 0 0 0 12px #ff790000; } }
+.plan-card:not(.plan-hot):hover { box-shadow: 0 18px 40px #153a7826; border-color: #ffb066; }
+.plan-hot { animation: hotFloat 4.5s ease-in-out infinite, hotPulse 2.8s ease-out infinite; }
+.plan-hot:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .plan-hot { animation: none; } .icon-pop, [data-tilt]::before { transition: none; } }

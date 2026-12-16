@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="bxSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c9d7ee"/>
+      <stop offset="100%" stop-color="#8ea6c9"/>
+    </linearGradient>
+    <linearGradient id="bxFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7faff"/>
+      <stop offset="100%" stop-color="#dce7f7"/>
+    </linearGradient>
+    <filter id="bxShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0b1f4a" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <g filter="url(#bxShadow)">
+    <path d="M32 40 L40 32 L170 32 Q182 32 182 44 L182 168 Q182 180 170 180 L44 180 Q32 180 32 168 Z" fill="url(#bxSide)"/>
+    <rect x="24" y="24" width="148" height="148" rx="22" fill="url(#bxFace)"/>
+  </g>
+  <g transform="translate(100,100)">
+    <path d="M-42 -18 L0 -40 L42 -18 L42 26 L0 48 L-42 26 Z" fill="#09265c"/>
+    <path d="M-42 -18 L0 4 L42 -18 M0 4 L0 48" fill="none" stroke="#ff7900" stroke-width="4"/>
+    <path d="M-20 -29 L22 -7 L22 10 L-20 -12 Z" fill="#ff7900" opacity="0.9"/>
+  </g>
+</svg>

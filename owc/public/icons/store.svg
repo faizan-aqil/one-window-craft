@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="stSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd08a"/>
+      <stop offset="100%" stop-color="#ff9a2e"/>
+    </linearGradient>
+    <linearGradient id="stFace" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff5e6"/>
+      <stop offset="100%" stop-color="#ffe0b8"/>
+    </linearGradient>
+    <filter id="stShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#7a3d00" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#stShadow)">
+    <path d="M32 40 L40 32 L170 32 Q182 32 182 44 L182 168 Q182 180 170 180 L44 180 Q32 180 32 168 Z" fill="url(#stSide)"/>
+    <rect x="24" y="24" width="148" height="148" rx="22" fill="url(#stFace)"/>
+  </g>
+  <g transform="translate(100,98)">
+    <path d="M-42 -28 L42 -28 L48 -8 L-48 -8 Z" fill="#ff7900"/>
+    <rect x="-36" y="-8" width="72" height="44" rx="4" fill="#09265c"/>
+    <rect x="-14" y="12" width="28" height="24" rx="3" fill="#fff"/>
+  </g>
+</svg>
